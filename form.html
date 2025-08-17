@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        form {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            width: 320px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.9);
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff4b5c;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.3s ease;
+        }
+
+        button:hover {
+            background: #e13b4a;
+            transform: scale(1.05);
+        }
+
+        #successMsg {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #00ffcc;
+        }
+    </style>
+</head>
+<body>
+
+    <form id="registrationForm">
+        <h2>Register</h2>
+        <input type="text" id="name" placeholder="Enter your name" minlength="3" required>
+        <input type="email" id="email" placeholder="Enter your email" required>
+        <input type="password" id="password" placeholder="Enter password" minlength="6" required>
+        <button type="submit">Submit</button>
+        <div id="successMsg"></div>
+    </form>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const messageDiv = document.getElementById("successMsg");
+
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+            if (nameInput.value.length < 3) {
+                messageDiv.textContent = "Name must be at least 3 characters.";
+                messageDiv.style.color = "yellow";
+                return;
+            }
+            if (passwordInput.value.length < 6) {
+                messageDiv.textContent = "Password must be at least 6 characters.";
+                messageDiv.style.color = "yellow";
+                return;
+            }
+            messageDiv.textContent = "✅ Registration Successful!";
+            messageDiv.style.color = "#00ffcc";
+        });
+    </script>
+
+</body>
+</html>
